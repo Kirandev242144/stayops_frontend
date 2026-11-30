@@ -16,6 +16,7 @@ import {
   FiUser
 } from 'react-icons/fi';
 import { API_BASE_URL } from '../../../../config/api';
+import { playCheckInSound } from '../../../../utils/audioNotification';
 import MobileIdRequestModal from '../../Reservations/components/MobileIdRequestModal';
 import './CheckInModal.css';
 
@@ -159,6 +160,7 @@ export default function CheckInModal({
 
     try {
       setIsSubmitting(true);
+      playCheckInSound();
       await onConfirmCheckIn({
         res,
         idType: isEditingId ? idType : (res.idType || idType),
@@ -177,6 +179,7 @@ export default function CheckInModal({
     if (isSubmitting) return;
     try {
       setIsSubmitting(true);
+      playCheckInSound();
       await onConfirmCheckIn({
         res,
         skipId: true

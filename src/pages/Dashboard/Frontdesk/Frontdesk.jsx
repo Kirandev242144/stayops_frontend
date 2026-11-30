@@ -34,6 +34,7 @@ import CheckInModal from './components/CheckInModal';
 import Housekeeping from '../Housekeeping/Housekeeping';
 
 import { API_BASE_URL } from '../../../config/api';
+import { playCheckInSound } from '../../../utils/audioNotification';
 
 import { useWebSocketContext } from '../../../context/WebSocketContext';
 import { useNotifications } from '../../../context/NotificationContext';
@@ -137,6 +138,12 @@ export default function Frontdesk({ onNavigate }) {
         return [data, ...prev];
       });
     } else if ((event === "RESERVATION_UPDATED" || event === "PAYMENT_UPDATED") && data && data.id) {
+      if (data.status === 'checkedin' || data.status === 'inhouse') {
+        const prevRes = reservationsList.find(r => String(r.id) === String(data.id));
+        if (prevRes && prevRes.status !== 'checkedin' && prevRes.status !== 'inhouse') {
+          playCheckInSound();
+        }
+      }
       setReservationsList(prev => prev.map(r => String(r.id) === String(data.id) ? { ...r, ...data } : r));
     } else if (event === "RESERVATION_DELETED" && data && data.id) {
       setReservationsList(prev => prev.filter(r => String(r.id) !== String(data.id)));
@@ -206,6 +213,7 @@ export default function Frontdesk({ onNavigate }) {
       if (targetId) {
         await updateReservationStatus(targetId, 'checkedin', extraFields);
       }
+      playCheckInSound();
       setReservationsList(prev => prev.map(r => (r.id === res.id || (r.dbId && r.dbId === res.dbId)) ? {
         ...r,
         status: 'checkedin',
