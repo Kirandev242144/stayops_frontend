@@ -4,9 +4,10 @@ import {
   FiCheckCircle, 
   FiClock, 
   FiAlertCircle, 
-  FiTool,
-  FiLayers,
-  FiArrowRight
+  FiTool, 
+  FiLayers, 
+  FiArrowRight,
+  FiZap
 } from 'react-icons/fi';
 
 export default function HousekeepingStats({
@@ -24,7 +25,7 @@ export default function HousekeepingStats({
     urgentTurnovers = 0
   } = stats || {};
 
-  const metrics = [
+  const desktopMetrics = [
     {
       id: 'all',
       label: 'Total Units',
@@ -60,13 +61,15 @@ export default function HousekeepingStats({
 
   return (
     <div className="hk-stats-wrapper">
-      {/* URGENT RUSH ALERT STRIP (ONLY WHEN SAME-DAY ARRIVAL REQUIRES IMMEDIATE TURNOVER) */}
+      {/* ── URGENT RUSH ALERT STRIP (SAME-DAY ARRIVAL REQUIRES IMMEDIATE TURNOVER) ── */}
       {urgentTurnovers > 0 && (
         <div className="hk-rush-strip">
           <div className="hk-rush-left">
-            <span className="hk-rush-badge">RUSH PRIORITY</span>
+            <span className="hk-rush-badge">
+              <FiZap size={10} /> RUSH PRIORITY
+            </span>
             <span className="hk-rush-text">
-              <strong>{urgentTurnovers} incoming guest arrival{urgentTurnovers > 1 ? 's' : ''}</strong> scheduled today for uncleaned rooms. Immediate caretaker turnover required.
+              <strong>{urgentTurnovers} incoming guest arrival{urgentTurnovers > 1 ? 's' : ''}</strong> scheduled today for uncleaned rooms. Immediate turnover required.
             </span>
           </div>
           <button
@@ -74,14 +77,85 @@ export default function HousekeepingStats({
             className="hk-rush-btn"
             onClick={onUrgentClick}
           >
-            View Rush Rooms <FiArrowRight size={12} />
+            <span>View Rush</span> <FiArrowRight size={12} />
           </button>
         </div>
       )}
 
-      {/* MINIMALIST METRIC STRIP */}
-      <div className="hk-metric-strip" role="tablist" aria-label="Housekeeping Status Metrics">
-        {metrics.map(m => {
+      {/* ── 1. NATIVE MOBILE APP MICRO-METRIC STAT CARDS (< 768px - Stitch Layout) ── */}
+      <div className="hk-stitch-kpis">
+        {/* Turnover Needed */}
+        <button
+          type="button"
+          className={`hk-stitch-kpi ${activeFilter === 'DIRTY' ? 'active' : ''}`}
+          onClick={() => onFilterChange(activeFilter === 'DIRTY' ? 'all' : 'DIRTY')}
+        >
+          <div className="hk-stitch-kpi-left">
+            <span className="hk-stitch-kpi-num dirty">{dirty}</span>
+            <span className="hk-stitch-kpi-label">Turnover</span>
+          </div>
+          {dirty > 0 && (
+            <span className="hk-stitch-pending-pill amber">
+              {dirty} Due
+            </span>
+          )}
+        </button>
+
+        {/* In Cleaning */}
+        <button
+          type="button"
+          className={`hk-stitch-kpi ${activeFilter === 'IN_PROGRESS' ? 'active' : ''}`}
+          onClick={() => onFilterChange(activeFilter === 'IN_PROGRESS' ? 'all' : 'IN_PROGRESS')}
+        >
+          <div className="hk-stitch-kpi-left">
+            <span className="hk-stitch-kpi-num progress">{inProgress}</span>
+            <span className="hk-stitch-kpi-label">In Progress</span>
+          </div>
+          {inProgress > 0 && (
+            <span className="hk-stitch-pending-pill blue">
+              Active
+            </span>
+          )}
+        </button>
+
+        {/* Ready for Arrival */}
+        <button
+          type="button"
+          className={`hk-stitch-kpi ${activeFilter === 'READY' ? 'active' : ''}`}
+          onClick={() => onFilterChange(activeFilter === 'READY' ? 'all' : 'READY')}
+        >
+          <div className="hk-stitch-kpi-left">
+            <span className="hk-stitch-kpi-num ready">{readyForCheckin}</span>
+            <span className="hk-stitch-kpi-label">Ready</span>
+          </div>
+          {readyForCheckin > 0 && (
+            <span className="hk-stitch-pending-pill emerald">
+              Clean
+            </span>
+          )}
+        </button>
+
+        {/* Out of Order / Maintenance */}
+        <button
+          type="button"
+          className={`hk-stitch-kpi ${activeFilter === 'OUT_OF_ORDER' ? 'active' : ''}`}
+          onClick={() => onFilterChange(activeFilter === 'OUT_OF_ORDER' ? 'all' : 'OUT_OF_ORDER')}
+        >
+          <div className="hk-stitch-kpi-left">
+            <span className="hk-stitch-kpi-num ooo">{outOfOrder}</span>
+            <span className="hk-stitch-kpi-label">Defects</span>
+          </div>
+          {outOfOrder > 0 && (
+            <span className="hk-stitch-pending-pill rose">
+              {outOfOrder} Issue{outOfOrder > 1 ? 's' : ''}
+            </span>
+          )}
+        </button>
+      </div>
+
+      {/* ── 2. DESKTOP & LAPTOP METRIC STRIP (>= 769px) ── */}
+      <div className="hk-metric-strip hk-desktop-metrics" role="tablist" aria-label="Housekeeping Status Metrics">
+        {desktopMetrics.map(m => {
           const isActive = activeFilter === m.id;
           return (
             <button

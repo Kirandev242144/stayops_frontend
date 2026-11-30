@@ -5,7 +5,9 @@ import {
   FiCheckSquare,
   FiHome,
   FiTool,
-  FiArrowLeft
+  FiArrowLeft,
+  FiSearch,
+  FiX
 } from 'react-icons/fi';
 import { 
   loadHousekeepingHubData, 
@@ -44,6 +46,15 @@ export default function Housekeeping({ onBack }) {
   const [activeMaintenanceRoom, setActiveMaintenanceRoom] = useState(null);
   const [activePhotoAuditRoom, setActivePhotoAuditRoom] = useState(null);
 
+  // Formatted date string for native mobile PWA header
+  const formattedToday = useMemo(() => {
+    return new Date().toLocaleDateString('en-US', {
+      weekday: 'long',
+      month: 'short',
+      day: 'numeric'
+    });
+  }, []);
+
   // 1. Load Data
   const loadData = useCallback(async (isSilent = false) => {
     if (!isSilent) setIsLoading(true);
@@ -65,21 +76,56 @@ export default function Housekeeping({ onBack }) {
     loadData();
   }, [loadData]);
 
-  // 2. Real-time WebSocket Listeners
+  // 2. Real-time WebSocket Listeners & Automatic Sync
   useEffect(() => {
+    // Real-time WebSocket subscriptions
     const unsubHk = subscribe('HOUSEKEEPING', () => {
       loadData(true);
     });
 
-    const unsubFrontdesk = subscribe('FRONTDESK', (msg) => {
-      if (msg?.event === 'RESERVATION_CHECKED_OUT' || msg?.event === 'RESERVATION_CHECKED_IN') {
+    const unsubFrontdesk = subscribe('FRONTDESK', () => {
+      loadData(true);
+    });
+
+    const unsubReservations = subscribe('RESERVATIONS', () => {
+      loadData(true);
+    });
+
+    const unsubBookingUpdated = subscribe('BOOKING_UPDATED', () => {
+      loadData(true);
+    });
+
+    const unsubRooms = subscribe('ROOMS', () => {
+      loadData(true);
+    });
+
+    // Auto-sync on window focus & mobile app foregrounding (e.g. after camera snap or tab switch)
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
         loadData(true);
       }
-    });
+    };
+    const handleFocus = () => {
+      loadData(true);
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('focus', handleFocus);
+
+    // Silent background sync interval (15s) as a resilient safeguard against dropped network frames
+    const intervalId = setInterval(() => {
+      loadData(true);
+    }, 15000);
 
     return () => {
       if (unsubHk) unsubHk();
       if (unsubFrontdesk) unsubFrontdesk();
+      if (unsubReservations) unsubReservations();
+      if (unsubBookingUpdated) unsubBookingUpdated();
+      if (unsubRooms) unsubRooms();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('focus', handleFocus);
+      clearInterval(intervalId);
     };
   }, [subscribe, loadData]);
 
@@ -191,12 +237,79 @@ export default function Housekeeping({ onBack }) {
 
   return (
     <div className="hk-hub-container">
-      {/* MINIMALIST HEADER */}
-      <header className="hk-header">
+      {/* ── 1. NATIVE MOBILE APP HEADER (< 768px - Stitch Layout) ── */}
+      <div className="hk-stitch-header">
+        <div className="hk-stitch-title-row">
+          <div className="hk-stitch-title-left">
+            {onBack && (
+              <button
+                type="button"
+                className="hk-stitch-back-btn"
+                onClick={onBack}
+                title="Return to Front Desk"
+              >
+                <FiArrowLeft size={16} />
+              </button>
+            )}
+            <div>
+              <h1 className="hk-stitch-main-title">Housekeeping</h1>
+              <p className="hk-stitch-date-sub">{formattedToday}</p>
+            </div>
+          </div>
+
+          <div className="hk-stitch-live-badge" title="Real-time WebSocket connected and auto-syncing">
+            <span className="hk-stitch-live-dot"></span>
+            <span>Live</span>
+          </div>
+        </div>
+
+        {/* Mobile Search & Property Selector Row */}
+        <div className="hk-stitch-search-row">
+          <div className="hk-stitch-search-box">
+            <FiSearch className="hk-stitch-search-icon" size={14} />
+            <input
+              type="search"
+              placeholder="Search room, guest, staff..."
+              className="hk-stitch-search-input"
+              value={searchQuery}
+              onChange={e => setSearchQuery(e.target.value)}
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                className="hk-stitch-clear-btn"
+                onClick={() => setSearchQuery('')}
+              >
+                <FiX size={12} />
+              </button>
+            )}
+          </div>
+
+          {properties.length > 1 && (
+            <select
+              className="hk-stitch-prop-select"
+              value={selectedPropertyId}
+              onChange={(e) => setSelectedPropertyId(e.target.value)}
+              aria-label="Filter by property"
+            >
+              <option value="all">All Properties</option>
+              {properties.map(p => (
+                <option key={p.id} value={p.id}>{p.name}</option>
+              ))}
+            </select>
+          )}
+        </div>
+      </div>
+
+      {/* ── 2. DESKTOP HEADER (>= 769px) ── */}
+      <header className="hk-header hk-desktop-header">
         <div className="hk-header-titles">
           <div className="hk-title-row">
             <h1 className="hk-title">Housekeeping</h1>
-            
+            <div className="hk-live-pill">
+              <span className="hk-live-dot"></span>
+              <span>Live Updates</span>
+            </div>
           </div>
           <p className="hk-subtitle">
             Real-time room turnovers, staff task assignments &amp; inspection readiness.
@@ -225,15 +338,6 @@ export default function Housekeeping({ onBack }) {
             <FiRefreshCw size={13} className={isLoading ? 'ppm-spin' : ''} />
             <span>Refresh</span>
           </button>
-          <button
-            type="button"
-            className="hk-btn hk-btn-secondary"
-            onClick={() => loadData(false)}
-            title="Refresh room statuses"
-          >
-            <FiRefreshCw size={13} className={isLoading ? 'ppm-spin' : ''} />
-            <span>Button</span>
-          </button>
         </div>
       </header>
 
@@ -253,6 +357,7 @@ export default function Housekeeping({ onBack }) {
 
       {/* TOOLBAR CONTROLS */}
       <HousekeepingFilters
+        stats={stats}
         properties={properties}
         selectedPropertyId={selectedPropertyId}
         onPropertyChange={setSelectedPropertyId}

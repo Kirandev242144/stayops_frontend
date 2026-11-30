@@ -2443,3 +2443,782 @@
   color: #64748b;
   cursor: not-allowed;
 }
+
+/* =========================================================
+   DESKTOP DEFAULT VISIBILITY (>= 769px)
+   ========================================================= */
+.hk-stitch-header {
+  display: none !important;
+}
+
+.hk-stitch-kpis {
+  display: none !important;
+}
+
+.hk-stitch-filter-bar {
+  display: none !important;
+}
+
+.hk-stitch-card {
+  display: none !important;
+}
+
+/* =========================================================
+   STAYOPS HOUSEKEEPING ULTRA-MODERN PWA MOBILE (< 768px)
+   Stitch Design Language (Native Android / iOS Feel)
+   ========================================================= */
+@media (max-width: 768px) {
+  /* Hide Desktop Headers & Controls */
+  .hk-desktop-header {
+    display: none !important;
+  }
+  .hk-desktop-metrics {
+    display: none !important;
+  }
+  .hk-desktop-toolbar {
+    display: none !important;
+  }
+  .hk-desktop-card {
+    display: none !important;
+  }
+  .hk-table-card {
+    display: none !important;
+  }
+
+  .hk-hub-container {
+    padding: 0 0 calc(70px + env(safe-area-inset-bottom, 16px)) 0 !important;
+    gap: 12px !important;
+  }
+
+  /* ── 1. NATIVE MOBILE APP HEADER ── */
+  .hk-stitch-header {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    padding: 0 2px !important;
+  }
+
+  .hk-stitch-title-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+
+  .hk-stitch-title-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  .hk-stitch-back-btn {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 8px !important;
+    border: 1px solid #E2E8F0 !important;
+    background: #FFFFFF !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #334155 !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+  }
+
+  .hk-stitch-main-title {
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    color: #0F172A !important;
+    letter-spacing: -0.025em !important;
+    margin: 0 !important;
+    line-height: 1.2 !important;
+  }
+
+  .hk-stitch-date-sub {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: #94A3B8 !important;
+    margin: 1px 0 0 0 !important;
+  }
+
+  .hk-stitch-live-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    padding: 3px 8px !important;
+    border-radius: 9999px !important;
+    background: #ECFDF5 !important;
+    border: 1px solid #A7F3D0 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #059669 !important;
+  }
+
+  .hk-stitch-live-dot {
+    width: 6px !important;
+    height: 6px !important;
+    border-radius: 50% !important;
+    background: #10B981 !important;
+    display: inline-block !important;
+    animation: hkLivePulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite !important;
+  }
+
+  @keyframes hkLivePulse {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.4;
+      transform: scale(0.85);
+    }
+  }
+
+  .hk-stitch-search-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .hk-stitch-search-box {
+    position: relative !important;
+    flex: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .hk-stitch-search-icon {
+    position: absolute !important;
+    left: 11px !important;
+    color: #94A3B8 !important;
+    pointer-events: none !important;
+  }
+
+  .hk-stitch-search-input {
+    width: 100% !important;
+    height: 38px !important;
+    padding: 0 28px 0 34px !important;
+    border-radius: 10px !important;
+    border: 1px solid #E2E8F0 !important;
+    background: #FFFFFF !important;
+    font-size: 13px !important;
+    color: #0F172A !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+    outline: none !important;
+    -webkit-appearance: none !important;
+  }
+
+  .hk-stitch-search-input:focus {
+    border-color: #0F172A !important;
+  }
+
+  .hk-stitch-clear-btn {
+    position: absolute !important;
+    right: 8px !important;
+    background: #F1F5F9 !important;
+    border: none !important;
+    border-radius: 50% !important;
+    width: 18px !important;
+    height: 18px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #64748B !important;
+    cursor: pointer !important;
+  }
+
+  .hk-stitch-prop-select {
+    height: 38px !important;
+    padding: 0 8px !important;
+    border-radius: 10px !important;
+    border: 1px solid #E2E8F0 !important;
+    background: #FFFFFF !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    color: #334155 !important;
+    max-width: 120px !important;
+    outline: none !important;
+  }
+
+  /* ── 2. MICRO-METRIC STAT CARDS (2x2 GRID) ── */
+  .hk-stitch-kpis {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .hk-stitch-kpi {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 10px 12px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+    cursor: pointer !important;
+    text-align: left !important;
+    transition: all 0.15s ease !important;
+  }
+
+  .hk-stitch-kpi.active {
+    background: #0F172A !important;
+    border-color: #0F172A !important;
+  }
+
+  .hk-stitch-kpi-left {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+  }
+
+  .hk-stitch-kpi-num {
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+
+  .hk-stitch-kpi-num.dirty { color: #D97706 !important; }
+  .hk-stitch-kpi-num.progress { color: #2563EB !important; }
+  .hk-stitch-kpi-num.ready { color: #16A34A !important; }
+  .hk-stitch-kpi-num.ooo { color: #DC2626 !important; }
+
+  .hk-stitch-kpi.active .hk-stitch-kpi-num {
+    color: #FFFFFF !important;
+  }
+
+  .hk-stitch-kpi-label {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #475569 !important;
+  }
+
+  .hk-stitch-kpi.active .hk-stitch-kpi-label {
+    color: #94A3B8 !important;
+  }
+
+  .hk-stitch-pending-pill {
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    padding: 2.5px 7px !important;
+    border-radius: 9999px !important;
+    white-space: nowrap !important;
+  }
+
+  .hk-stitch-pending-pill.amber {
+    background: #FEF3C7 !important;
+    color: #B45309 !important;
+    border: 1px solid #FDE68A !important;
+  }
+
+  .hk-stitch-pending-pill.blue {
+    background: #EFF6FF !important;
+    color: #1D4ED8 !important;
+    border: 1px solid #BFDBFE !important;
+  }
+
+  .hk-stitch-pending-pill.emerald {
+    background: #DCFCE7 !important;
+    color: #15803D !important;
+    border: 1px solid #BBF7D0 !important;
+  }
+
+  .hk-stitch-pending-pill.rose {
+    background: #FFE4E6 !important;
+    color: #BE123C !important;
+    border: 1px solid #FECDD3 !important;
+  }
+
+  /* ── 3. HORIZONTAL TOUCH-SCROLLABLE FILTER BAR ── */
+  .hk-stitch-filter-bar {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    width: 100% !important;
+    padding: 2px 0 4px 0 !important;
+  }
+
+  .hk-stitch-filter-bar::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .hk-stitch-filter-chip {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    height: 32px !important;
+    padding: 0 12px !important;
+    border-radius: 8px !important;
+    border: 1px solid #E2E8F0 !important;
+    background: #FFFFFF !important;
+    color: #475569 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    transition: all 0.12s ease !important;
+    flex-shrink: 0 !important;
+  }
+
+  .hk-stitch-filter-chip.active {
+    background: #0F172A !important;
+    border-color: #0F172A !important;
+    color: #FFFFFF !important;
+  }
+
+  .hk-stitch-filter-chip.alert {
+    color: #DC2626 !important;
+    background: #FFF5F5 !important;
+    border-color: #FECDD3 !important;
+  }
+
+  .hk-stitch-filter-chip.alert.active {
+    background: #DC2626 !important;
+    border-color: #DC2626 !important;
+    color: #FFFFFF !important;
+  }
+
+  .hk-stitch-chip-dot {
+    width: 6px !important;
+    height: 6px !important;
+    border-radius: 50% !important;
+    background: #EF4444 !important;
+    display: inline-block !important;
+  }
+
+  .hk-stitch-chip-count {
+    font-size: 11px !important;
+    opacity: 0.8 !important;
+  }
+
+  /* ── 4. RUSH ALERT STRIP (MOBILE-ADAPTED) ── */
+  .hk-rush-strip {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    padding: 10px 12px !important;
+  }
+
+  .hk-rush-left {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+  }
+
+  .hk-rush-badge {
+    align-self: flex-start !important;
+  }
+
+  .hk-rush-text {
+    font-size: 11.5px !important;
+    line-height: 1.35 !important;
+  }
+
+  .hk-rush-btn {
+    align-self: stretch !important;
+    justify-content: center !important;
+    height: 34px !important;
+  }
+
+  /* ── 5. NATIVE MOBILE ROOM CARDS ── */
+  .hk-cards-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  .hk-stitch-card {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 14px !important;
+    padding: 12px 14px !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+    transition: transform 0.12s ease !important;
+  }
+
+  .hk-stitch-card.urgent-border {
+    border-color: #FCA5A5 !important;
+    background: linear-gradient(180deg, #FFFDFD 0%, #FFFFFF 100%) !important;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.08) !important;
+  }
+
+  .hk-stitch-card.ooo-border {
+    border-color: #FECDD3 !important;
+    background: #FFF5F5 !important;
+  }
+
+  /* Top Row */
+  .hk-stitch-card-top {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+
+  .hk-stitch-top-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+  }
+
+  .hk-stitch-category-chip {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 2.5px 7px !important;
+    background: #F1F5F9 !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 6px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: #334155 !important;
+  }
+
+  .hk-stitch-unit-ref {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: #0F172A !important;
+    background: #F8FAFC !important;
+    padding: 2px 6px !important;
+    border-radius: 5px !important;
+    border: 1px solid #E2E8F0 !important;
+  }
+
+  .hk-stitch-occ-tag {
+    font-size: 10.5px !important;
+    font-weight: 600 !important;
+    padding: 2px 6px !important;
+    border-radius: 5px !important;
+  }
+
+  .hk-stitch-occ-tag.departed {
+    background: #FEE2E2 !important;
+    color: #991B1B !important;
+  }
+  .hk-stitch-occ-tag.dueout {
+    background: #FEF3C7 !important;
+    color: #92400E !important;
+  }
+  .hk-stitch-occ-tag.stayover {
+    background: #E0E7FF !important;
+    color: #3730A3 !important;
+  }
+  .hk-stitch-occ-tag.arriving {
+    background: #DCFCE7 !important;
+    color: #166534 !important;
+  }
+  .hk-stitch-occ-tag.vacant {
+    background: #F1F5F9 !important;
+    color: #475569 !important;
+  }
+
+  .hk-stitch-status-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 2px 8px !important;
+    border-radius: 9999px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+  }
+
+  .hk-stitch-status-badge.ready {
+    background: #ECFDF5 !important;
+    border: 1px solid #A7F3D0 !important;
+    color: #059669 !important;
+  }
+
+  .hk-stitch-status-badge.dirty {
+    background: #FEF3C7 !important;
+    border: 1px solid #FDE68A !important;
+    color: #B45309 !important;
+  }
+
+  .hk-stitch-status-badge.progress {
+    background: #EFF6FF !important;
+    border: 1px solid #BFDBFE !important;
+    color: #1D4ED8 !important;
+  }
+
+  .hk-stitch-status-badge.ooo {
+    background: #FFE4E6 !important;
+    border: 1px solid #FECDD3 !important;
+    color: #BE123C !important;
+  }
+
+  .hk-stitch-status-dot {
+    width: 5px !important;
+    height: 5px !important;
+    border-radius: 50% !important;
+    display: inline-block !important;
+  }
+
+  .hk-stitch-status-badge.ready .hk-stitch-status-dot { background: #10B981 !important; }
+  .hk-stitch-status-badge.dirty .hk-stitch-status-dot { background: #F59E0B !important; }
+  .hk-stitch-status-badge.progress .hk-stitch-status-dot { background: #3B82F6 !important; }
+  .hk-stitch-status-badge.ooo .hk-stitch-status-dot { background: #EF4444 !important; }
+
+  /* Mid Row */
+  .hk-stitch-card-mid {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+
+  .hk-stitch-staff-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+  }
+
+  .hk-stitch-avatar {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 50% !important;
+    background: #0F172A !important;
+    color: #FFFFFF !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  .hk-stitch-staff-details {
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1px !important;
+  }
+
+  .hk-stitch-name-line {
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+  }
+
+  .hk-stitch-staff-name {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: #0F172A !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .hk-stitch-rush-tag {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+    font-size: 9.5px !important;
+    font-weight: 800 !important;
+    background: #FEE2E2 !important;
+    color: #DC2626 !important;
+    padding: 1px 4px !important;
+    border-radius: 4px !important;
+  }
+
+  .hk-stitch-sub-line {
+    font-size: 11.5px !important;
+    color: #64748B !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .hk-stitch-photo-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 4px 8px !important;
+    border-radius: 6px !important;
+    background: #ECFDF5 !important;
+    border: 1px solid #A7F3D0 !important;
+    color: #059669 !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+  }
+
+  .hk-stitch-defect-box {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 6px 10px !important;
+    background: #FFF1F2 !important;
+    border: 1px solid #FECDD3 !important;
+    border-radius: 7px !important;
+    font-size: 11px !important;
+    color: #BE123C !important;
+  }
+
+  .hk-stitch-defect-icon {
+    flex-shrink: 0 !important;
+  }
+
+  .hk-stitch-defect-text {
+    line-height: 1.3 !important;
+  }
+
+  /* Bottom Actions */
+  .hk-stitch-card-bot {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-top: 2px !important;
+  }
+
+  .hk-stitch-btn-primary {
+    flex: 1 !important;
+    height: 42px !important;
+    border-radius: 9px !important;
+    background: #0F172A !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    cursor: pointer !important;
+    transition: background 0.12s ease !important;
+  }
+
+  .hk-stitch-btn-primary:active {
+    background: #1E293B !important;
+  }
+
+  .hk-stitch-btn-primary.resolve {
+    background: #059669 !important;
+  }
+
+  .hk-stitch-btn-primary.resolve:active {
+    background: #047857 !important;
+  }
+
+  .hk-stitch-btn-icon-green {
+    color: #34D399 !important;
+  }
+
+  .hk-stitch-btn-secondary {
+    height: 42px !important;
+    padding: 0 14px !important;
+    border-radius: 9px !important;
+    background: #FFFFFF !important;
+    color: #334155 !important;
+    border: 1px solid #CBD5E1 !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    cursor: pointer !important;
+  }
+
+  .hk-stitch-btn-secondary:active {
+    background: #F8FAFC !important;
+  }
+
+  .hk-stitch-ready-chip {
+    flex: 1 !important;
+    height: 42px !important;
+    border-radius: 9px !important;
+    background: #F0FDF4 !important;
+    border: 1px solid #BBF7D0 !important;
+    color: #166534 !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+  }
+
+  .hk-stitch-btn-defect-mini {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 9px !important;
+    background: #FFFFFF !important;
+    color: #64748B !important;
+    border: 1px solid #CBD5E1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+  }
+
+  /* ── 6. NATIVE MOBILE BOTTOM SHEET MODALS ── */
+  .hk-modal-backdrop {
+    align-items: flex-end !important;
+    padding: 0 !important;
+    background: rgba(15, 23, 42, 0.6) !important;
+  }
+
+  .hk-modal-card {
+    border-radius: 20px 20px 0 0 !important;
+    max-height: 88vh !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-bottom: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    animation: hkBottomSheetUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+
+  .hk-modal-card::before {
+    content: '' !important;
+    display: block !important;
+    width: 36px !important;
+    height: 4px !important;
+    border-radius: 2px !important;
+    background: #CBD5E1 !important;
+    margin: 8px auto 2px auto !important;
+  }
+
+  @keyframes hkBottomSheetUp {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  .hk-modal-header {
+    padding: 12px 18px !important;
+  }
+
+  .hk-modal-body, .hk-cleaning-body {
+    padding: 14px 18px !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .hk-min-footer, .hk-modal-footer {
+    padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 12px)) 18px !important;
+  }
+
+  .hk-min-btn-ready, .hk-btn-act {
+    height: 44px !important;
+    font-size: 13px !important;
+    border-radius: 9px !important;
+  }
+}
+
