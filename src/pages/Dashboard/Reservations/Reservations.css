@@ -1162,6 +1162,8 @@
 .nwr-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .nwr-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
 .nwr-dates-guests-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; }
+.nwr-stepper-input-wrap { display: contents; }
+.nwr-num-step-btn { display: none; }
 .nwr-field { display: flex; flex-direction: column; gap: 5px; }
 .nwr-label { font-size: 12px; font-weight: 500; color: #475569; }
 .nwr-optional { font-weight: 400; color: #94A3B8; }
@@ -2055,6 +2057,60 @@
   .nwr-dates-guests-grid {
     grid-template-columns: 1fr 1fr !important;
     gap: 10px !important;
+  }
+
+  .nwr-stepper-input-wrap {
+    display: flex !important;
+    align-items: center !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 10px !important;
+    background: #FFFFFF !important;
+    overflow: hidden !important;
+    height: 42px !important;
+  }
+
+  .nwr-num-step-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 38px !important;
+    height: 100% !important;
+    border: none !important;
+    background: #F8FAFC !important;
+    color: #0F172A !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+
+  .nwr-num-step-btn:active {
+    background: #E2E8F0 !important;
+  }
+
+  .nwr-stepper-num-input {
+    border: none !important;
+    border-radius: 0 !important;
+    text-align: center !important;
+    padding: 0 4px !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .nwr-stepper-num-input:focus {
+    box-shadow: none !important;
+  }
+
+  .nwr-stepper-num-input::-webkit-outer-spin-button,
+  .nwr-stepper-num-input::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+  }
+
+  .nwr-stepper-num-input[type="number"] {
+    -moz-appearance: textfield !important;
   }
 
   /* Inputs and selects: native touch size */

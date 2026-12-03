@@ -561,26 +561,110 @@ function DatesGuestsSection({
 
         <div className="nwr-field">
           <label className="nwr-label">Adults *</label>
-          <input
-            type="number"
-            min="1"
-            max="99"
-            className="nwr-input"
-            value={reservationForm.adultsCount || 1}
-            onChange={e => updateForm('adultsCount', Math.max(1, Number(e.target.value) || 1))}
-          />
+          <div className="nwr-stepper-input-wrap">
+            <button
+              type="button"
+              className="nwr-num-step-btn"
+              aria-label="Decrease adults"
+              onClick={() => {
+                const cur = Number(reservationForm.adultsCount) || 1;
+                updateForm('adultsCount', Math.max(1, cur - 1));
+              }}
+            >
+              −
+            </button>
+            <input
+              type="number"
+              inputMode="numeric"
+              min="1"
+              max="99"
+              className="nwr-input nwr-stepper-num-input"
+              value={reservationForm.adultsCount === '' ? '' : (reservationForm.adultsCount ?? 1)}
+              onFocus={e => e.target.select()}
+              onChange={e => {
+                const raw = e.target.value;
+                if (raw === '') {
+                  updateForm('adultsCount', '');
+                  return;
+                }
+                const parsed = parseInt(raw, 10);
+                if (!isNaN(parsed)) {
+                  updateForm('adultsCount', Math.min(99, Math.max(0, parsed)));
+                }
+              }}
+              onBlur={() => {
+                const n = parseInt(reservationForm.adultsCount, 10);
+                if (!n || n < 1) {
+                  updateForm('adultsCount', 1);
+                }
+              }}
+            />
+            <button
+              type="button"
+              className="nwr-num-step-btn"
+              aria-label="Increase adults"
+              onClick={() => {
+                const cur = Number(reservationForm.adultsCount) || 1;
+                updateForm('adultsCount', Math.min(99, cur + 1));
+              }}
+            >
+              +
+            </button>
+          </div>
         </div>
 
         <div className="nwr-field">
           <label className="nwr-label">Children</label>
-          <input
-            type="number"
-            min="0"
-            max="99"
-            className="nwr-input"
-            value={reservationForm.childrenCount || 0}
-            onChange={e => updateForm('childrenCount', Math.max(0, Number(e.target.value) || 0))}
-          />
+          <div className="nwr-stepper-input-wrap">
+            <button
+              type="button"
+              className="nwr-num-step-btn"
+              aria-label="Decrease children"
+              onClick={() => {
+                const cur = Number(reservationForm.childrenCount) || 0;
+                updateForm('childrenCount', Math.max(0, cur - 1));
+              }}
+            >
+              −
+            </button>
+            <input
+              type="number"
+              inputMode="numeric"
+              min="0"
+              max="99"
+              className="nwr-input nwr-stepper-num-input"
+              value={reservationForm.childrenCount === '' ? '' : (reservationForm.childrenCount ?? 0)}
+              onFocus={e => e.target.select()}
+              onChange={e => {
+                const raw = e.target.value;
+                if (raw === '') {
+                  updateForm('childrenCount', '');
+                  return;
+                }
+                const parsed = parseInt(raw, 10);
+                if (!isNaN(parsed)) {
+                  updateForm('childrenCount', Math.min(99, Math.max(0, parsed)));
+                }
+              }}
+              onBlur={() => {
+                const n = parseInt(reservationForm.childrenCount, 10);
+                if (isNaN(n) || n < 0) {
+                  updateForm('childrenCount', 0);
+                }
+              }}
+            />
+            <button
+              type="button"
+              className="nwr-num-step-btn"
+              aria-label="Increase children"
+              onClick={() => {
+                const cur = Number(reservationForm.childrenCount) || 0;
+                updateForm('childrenCount', Math.min(99, cur + 1));
+              }}
+            >
+              +
+            </button>
+          </div>
         </div>
       </div>
 
@@ -659,10 +743,27 @@ function PaymentPricingSection({
             </label>
             <input
               type="number"
+              inputMode="numeric"
               className="nwr-input"
               placeholder="e.g. 5000"
-              value={reservationForm.paidAmount ?? ''}
-              onChange={e => updateForm('paidAmount', Number(e.target.value))}
+              value={reservationForm.paidAmount === '' ? '' : (reservationForm.paidAmount ?? '')}
+              onFocus={e => e.target.select()}
+              onChange={e => {
+                const raw = e.target.value;
+                if (raw === '') {
+                  updateForm('paidAmount', '');
+                  return;
+                }
+                const parsed = Number(raw);
+                if (!isNaN(parsed)) {
+                  updateForm('paidAmount', Math.max(0, parsed));
+                }
+              }}
+              onBlur={() => {
+                if (reservationForm.paidAmount === '' || isNaN(Number(reservationForm.paidAmount))) {
+                  updateForm('paidAmount', 0);
+                }
+              }}
             />
           </div>
         ) : (
@@ -1112,6 +1213,10 @@ export default function NewReservationModal({
     }
     if (new Date(reservationForm.checkOut) <= new Date(reservationForm.checkIn)) {
       setStepError("Check-Out date must be after Check-In date.");
+      return false;
+    }
+    if (reservationForm.adultsCount === '' || Number(reservationForm.adultsCount) < 1) {
+      setStepError("Please enter at least 1 adult guest.");
       return false;
     }
 
