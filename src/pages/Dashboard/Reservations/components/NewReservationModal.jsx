@@ -172,7 +172,7 @@ function GuestDetailsSection({ reservationForm, updateForm, propertyName, proper
       </div>
 
       {/* City and State */}
-      <div className="nwr-row-2">
+      <div className="nwr-row-2 nwr-row-2-compact">
         <div className="nwr-field">
           <label className="nwr-label">City <span className="nwr-optional">(Optional)</span></label>
           <input
@@ -202,52 +202,56 @@ function GuestDetailsSection({ reservationForm, updateForm, propertyName, proper
         </div>
 
         <div className="nwr-id-controls-row">
-          <div className="nwr-id-select-wrap">
-            <select
-              className="nwr-select nwr-id-dropdown"
-              value={selectedIdType}
-              onChange={e => setSelectedIdType(e.target.value)}
+          <div className="nwr-id-inputs-pair">
+            <div className="nwr-id-select-wrap">
+              <select
+                className="nwr-select nwr-id-dropdown"
+                value={selectedIdType}
+                onChange={e => setSelectedIdType(e.target.value)}
+              >
+                {ID_DOCUMENT_TYPES.map(t => (
+                  <option key={t} value={t}>{t}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="nwr-id-num-wrap">
+              <input
+                type="text"
+                className="nwr-input nwr-id-num-input"
+                placeholder={`Document number (optional)`}
+                value={idNumberInput}
+                onChange={e => setIdNumberInput(e.target.value)}
+              />
+            </div>
+          </div>
+
+          <div className="nwr-id-actions-pair">
+            <button
+              type="button"
+              className="nwr-btn-add-id"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={isUploading}
+              title="Upload ID Document from Desktop"
             >
-              {ID_DOCUMENT_TYPES.map(t => (
-                <option key={t} value={t}>{t}</option>
-              ))}
-            </select>
+              {isUploading ? (
+                <span>Uploading...</span>
+              ) : (
+                <>
+                  <FiPlus size={14} /> Add ID
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              className="nwr-btn-add-id nwr-btn-mobile-id"
+              onClick={() => setIsMobileModalOpen(true)}
+              title="Send upload link to guest's phone via WhatsApp or QR code"
+            >
+              <FiSmartphone size={14} /> Via Phone
+            </button>
           </div>
-
-          <div className="nwr-id-num-wrap">
-            <input
-              type="text"
-              className="nwr-input nwr-id-num-input"
-              placeholder={`Document number (optional)`}
-              value={idNumberInput}
-              onChange={e => setIdNumberInput(e.target.value)}
-            />
-          </div>
-
-          <button
-            type="button"
-            className="nwr-btn-add-id"
-            onClick={() => fileInputRef.current?.click()}
-            disabled={isUploading}
-            title="Upload ID Document from Desktop"
-          >
-            {isUploading ? (
-              <span>Uploading...</span>
-            ) : (
-              <>
-                <FiPlus size={14} /> + ADD ID
-              </>
-            )}
-          </button>
-
-          <button
-            type="button"
-            className="nwr-btn-add-id nwr-btn-mobile-id"
-            onClick={() => setIsMobileModalOpen(true)}
-            title="Send upload link to guest's phone via WhatsApp or QR code"
-          >
-            <FiSmartphone size={14} /> Request via Phone
-          </button>
 
           <input
             type="file"
@@ -907,87 +911,99 @@ function ModalFooter({
 
   return (
     <div className="nwr-footer">
-      <div className="nwr-footer-left">
-        <button type="button" className="nwr-btn-ghost" onClick={onClose}>
-          Cancel
-        </button>
-        <div 
-          className="nwr-mobile-price-badge"
-          onClick={onOpenTariffSheet}
-          role="button"
-          tabIndex={0}
-          title="Tap to open Tariff & Pricing Summary"
-        >
+      {/* MOBILE-ONLY SLIM LIVE TARIFF BAR (Opens single-screen Tariff Sheet) */}
+      <div
+        className="nwr-mobile-price-badge"
+        onClick={onOpenTariffSheet}
+        role="button"
+        tabIndex={0}
+        title="Tap to open Tariff & Pricing Summary"
+      >
+        <div className="nwr-mpb-left">
+          <span className="nwr-mpb-title">Tariff Preview</span>
+          <span className="nwr-mpb-meta">
+            {ratePerNight > 0
+              ? `${totalNights} Night${totalNights > 1 ? 's' : ''} • Tap for details`
+              : 'Select room in Step 2'}
+          </span>
+        </div>
+        <div className="nwr-mpb-right">
           <span className="nwr-mpb-amount">
-            {ratePerNight > 0 ? `₹${effectiveTotalAmount.toLocaleString('en-IN')}` : 'Tariff'}
+            {ratePerNight > 0 ? `₹${effectiveTotalAmount.toLocaleString('en-IN')}` : '—'}
           </span>
-          <span className="nwr-mpb-sub">
-            {ratePerNight > 0 ? `${totalNights}N • Breakdown ⌃` : 'View ⌃'}
-          </span>
+          <span className="nwr-mpb-sub">View ⌃</span>
         </div>
       </div>
 
-      <div className="nwr-footer-right">
-        {currentStep > 1 && (
-          <button
-            type="button"
-            className="nwr-btn-secondary"
-            onClick={onBack}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
-          >
-            <FiArrowLeft size={14} /> Back
+      <div className="nwr-footer-actions">
+        <div className={`nwr-footer-left ${currentStep > 1 ? 'nwr-hide-mobile-on-step' : ''}`}>
+          <button type="button" className="nwr-btn-ghost" onClick={onClose}>
+            Cancel
           </button>
-        )}
+        </div>
 
-        {currentStep < 3 ? (
-          <button
-            type="button"
-            className="nwr-btn-primary"
-            onClick={onNext}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
-          >
-            <span>{currentStep === 1 ? 'Next: Stay & Rooms' : 'Next: Payment'}</span>
-            <FiArrowRight size={14} />
-          </button>
-        ) : (
-          isOnline ? (
+        <div className="nwr-footer-right">
+          {currentStep > 1 && (
             <button
               type="button"
-              className={`nwr-btn-primary ${(!isRazorpayConfigured || isDisabled) ? 'disabled' : ''}`}
-              onClick={handleRazorpayClick}
-              disabled={isDisabled}
+              className="nwr-btn-secondary"
+              onClick={onBack}
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
             >
-              {isRazorpayConfigured ? (
-                <>
-                  <FiZap size={15} /> Collect via Razorpay (Desk Popup)
-                </>
-              ) : (
-                <>
-                  <FiAlertTriangle size={15} /> Connect Razorpay in Settings
-                </>
-              )}
+              <FiArrowLeft size={14} /> Back
+            </button>
+          )}
+
+          {currentStep < 3 ? (
+            <button
+              type="button"
+              className="nwr-btn-primary"
+              onClick={onNext}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+            >
+              <span>{currentStep === 1 ? 'Next: Stay & Rooms' : 'Next: Payment'}</span>
+              <FiArrowRight size={14} />
             </button>
           ) : (
-            <button
-              type="button"
-              className={`nwr-btn-primary ${isDisabled ? 'disabled' : ''}`}
-              onClick={handleCreateWalkin}
-              disabled={isDisabled}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
-            >
-              {isCash ? (
-                <>
-                  <FiDollarSign size={15} /> Confirm & Log Cash Receipt
-                </>
-              ) : (
-                <>
-                  <FiClock size={15} /> Confirm Booking (Unpaid)
-                </>
-              )}
-            </button>
-          )
-        )}
+            isOnline ? (
+              <button
+                type="button"
+                className={`nwr-btn-primary ${(!isRazorpayConfigured || isDisabled) ? 'disabled' : ''}`}
+                onClick={handleRazorpayClick}
+                disabled={isDisabled}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+              >
+                {isRazorpayConfigured ? (
+                  <>
+                    <FiZap size={15} /> Collect via Razorpay
+                  </>
+                ) : (
+                  <>
+                    <FiAlertTriangle size={15} /> Connect Razorpay
+                  </>
+                )}
+              </button>
+            ) : (
+              <button
+                type="button"
+                className={`nwr-btn-primary ${isDisabled ? 'disabled' : ''}`}
+                onClick={handleCreateWalkin}
+                disabled={isDisabled}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+              >
+                {isCash ? (
+                  <>
+                    <FiDollarSign size={15} /> Confirm & Log Cash
+                  </>
+                ) : (
+                  <>
+                    <FiClock size={15} /> Confirm Booking
+                  </>
+                )}
+              </button>
+            )
+          )}
+        </div>
       </div>
     </div>
   );
@@ -1354,23 +1370,44 @@ export default function NewReservationModal({
             </div>
 
             <div className="nwr-tariff-sheet-body">
+              {/* Compact 3-Column Stay Overview Strip */}
+              <div className="nwr-tsh-stay-strip">
+                <div className="nwr-tsh-stay-cell">
+                  <span className="nwr-tsh-stay-lbl">Check-In</span>
+                  <strong>{reservationForm.checkIn || '—'}</strong>
+                </div>
+                <div className="nwr-tsh-stay-cell">
+                  <span className="nwr-tsh-stay-lbl">Check-Out</span>
+                  <strong>{reservationForm.checkOut || '—'}</strong>
+                </div>
+                <div className="nwr-tsh-stay-cell">
+                  <span className="nwr-tsh-stay-lbl">Guests</span>
+                  <strong>
+                    {adultsCount}A{childrenCount > 0 ? ` · ${childrenCount}C` : ''}
+                  </strong>
+                </div>
+              </div>
+
               {pricing.ratePerNight > 0 ? (
                 <>
-                  <div className="nwr-tariff-rate-row">
-                    <span className="nwr-tariff-rate">₹{pricing.ratePerNight.toLocaleString('en-IN')}</span>
-                    <span className="nwr-tariff-dim">&nbsp;/ night</span>
+                  <div className="nwr-tsh-rate-line">
+                    <div>
+                      <span className="nwr-tariff-rate">₹{pricing.ratePerNight.toLocaleString('en-IN')}</span>
+                      <span className="nwr-tariff-dim">&nbsp;/ night</span>
+                    </div>
+                    <span className="nwr-tsh-nights-pill">{pricing.totalNights} Night{pricing.totalNights > 1 ? 's' : ''}</span>
                   </div>
 
                   <div className="nwr-tariff-divider" />
 
                   <div className="nwr-tariff-row">
-                    <span className="nwr-tariff-dim">Room Base Tariff ({pricing.totalNights} Night{pricing.totalNights > 1 ? 's' : ''})</span>
+                    <span className="nwr-tariff-dim">Room Base ({pricing.totalNights}N)</span>
                     <span>₹{pricing.roomBaseTotal.toLocaleString('en-IN')}</span>
                   </div>
 
                   {pricing.childTotalFee > 0 && (
                     <div className="nwr-tariff-row">
-                      <span className="nwr-tariff-dim">Child Charges ({reservationForm.childrenCount} child)</span>
+                      <span className="nwr-tariff-dim">Child Charges ({reservationForm.childrenCount})</span>
                       <span>+₹{pricing.childTotalFee.toLocaleString('en-IN')}</span>
                     </div>
                   )}
@@ -1382,10 +1419,17 @@ export default function NewReservationModal({
                     </div>
                   )}
 
-                  {pricing.gstAmount > 0 && (
+                  {pricing.gstAmount > 0 && !pricing.taxInclusive && (
                     <div className="nwr-tariff-row">
-                      <span className="nwr-tariff-dim">GST Tax ({pricing.gstRate}%)</span>
+                      <span className="nwr-tariff-dim">GST ({pricing.gstRate}%)</span>
                       <span>+₹{pricing.gstAmount.toLocaleString('en-IN')}</span>
+                    </div>
+                  )}
+
+                  {pricing.taxInclusive && pricing.gstAmount > 0 && (
+                    <div className="nwr-tariff-row">
+                      <span className="nwr-tariff-dim">GST ({pricing.gstRate}% Incl.)</span>
+                      <span className="nwr-tariff-dim">₹{pricing.gstAmount.toLocaleString('en-IN')}</span>
                     </div>
                   )}
 
@@ -1401,49 +1445,19 @@ export default function NewReservationModal({
                     </span>
                   </div>
 
-                  <div className="nwr-tariff-divider" />
-
                   <div className="nwr-tariff-balance">
                     <span>Balance Due</span>
                     <strong className={(isUnpaid ? pricing.effectiveTotalAmount : pricing.calculatedBalanceDue) === 0 ? 'nwr-tariff-green' : 'nwr-tariff-amber'}>
                       ₹{(isUnpaid ? pricing.effectiveTotalAmount : pricing.calculatedBalanceDue).toLocaleString('en-IN')}
                     </strong>
                   </div>
-
-                  {(isUnpaid ? pricing.effectiveTotalAmount : pricing.calculatedBalanceDue) === 0 ? (
-                    <div className="nwr-tariff-paid-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                      <FiCheckCircle size={13} /> Fully Settled
-                    </div>
-                  ) : (
-                    <div className="nwr-tariff-note">
-                      {isUnpaid ? 'Collect full amount at checkout' : 'Remaining balance due at checkout'}
-                    </div>
-                  )}
                 </>
               ) : (
                 <div className="nwr-tariff-empty">
-                  <span>No room rate configured yet</span>
-                  <span className="nwr-tariff-dim">Select rooms in Stay & Rooms step or set pricing in Property Settings</span>
+                  <span>No room selected yet</span>
+                  <span className="nwr-tariff-dim">Select rooms in Stay &amp; Rooms step to calculate tariff</span>
                 </div>
               )}
-
-              <div className="nwr-tariff-dates">
-                <div className="nwr-tariff-date-row">
-                  <span className="nwr-tariff-dim">Check-In</span>
-                  <span>{reservationForm.checkIn}{reservationForm.checkInTime ? ` • ${formatTime12Hr(reservationForm.checkInTime)}` : ''}</span>
-                </div>
-                <div className="nwr-tariff-date-row">
-                  <span className="nwr-tariff-dim">Check-Out</span>
-                  <span>{reservationForm.checkOut}{reservationForm.checkOutTime ? ` • ${formatTime12Hr(reservationForm.checkOutTime)}` : ''}</span>
-                </div>
-                <div className="nwr-tariff-date-row">
-                  <span className="nwr-tariff-dim">Guests</span>
-                  <span>
-                    {adultsCount} adult{adultsCount > 1 ? 's' : ''}
-                    {childrenCount > 0 ? `, ${childrenCount} child${childrenCount > 1 ? 'ren' : ''}` : ''}
-                  </span>
-                </div>
-              </div>
 
               <button 
                 type="button" 
