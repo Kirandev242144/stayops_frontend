@@ -32,6 +32,6 @@
   }
 
   .dashboard-content {
-    padding: 72px 14px calc(76px + env(safe-area-inset-bottom, 0px)) 14px !important;
+    padding: 72px 14px calc(124px + env(safe-area-inset-bottom, 0px)) 14px !important;
   }
 }

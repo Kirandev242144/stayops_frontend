@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import Reservations from "./Reservations/Reservations";
 import DashboardLayout from "../../components/dashboard/layout/DashboardLayout";
 
@@ -16,21 +16,45 @@ import Reports from "./Reports/Reports";
 const Dashboard = () => {
 
   const [activePage, setActivePage] = useState("overview");
+  const [openNewResToken, setOpenNewResToken] = useState(0);
+
+  const handleSetActivePage = useCallback((page) => {
+    setActivePage(page);
+    if (page !== "reservations") {
+      setOpenNewResToken(0);
+    }
+  }, []);
+
+  const handleQuickNewReservation = useCallback(() => {
+    setActivePage("reservations");
+    setOpenNewResToken(Date.now());
+  }, []);
+
+  const handleConsumeNewResToken = useCallback(() => {
+    setOpenNewResToken(0);
+  }, []);
 
   return (
     <DashboardLayout
       activePage={activePage}
-      setActivePage={setActivePage}
+      setActivePage={handleSetActivePage}
+      onQuickNewReservation={handleQuickNewReservation}
     >
 
       {activePage === "overview" && <Overview />}
-      {activePage === "frontdesk" && <Frontdesk onNavigate={setActivePage} />}
-      {activePage === "reservations" && <Reservations onNavigate={setActivePage} />}
-      {activePage === "housekeeping" && (<Housekeeping onBack={() => setActivePage("frontdesk")} />)}
+      {activePage === "frontdesk" && <Frontdesk onNavigate={handleSetActivePage} />}
+      {activePage === "reservations" && (
+        <Reservations
+          onNavigate={handleSetActivePage}
+          openNewResToken={openNewResToken}
+          onConsumeNewResToken={handleConsumeNewResToken}
+        />
+      )}
+      {activePage === "housekeeping" && (<Housekeeping onBack={() => handleSetActivePage("frontdesk")} />)}
       {activePage === "properties" && (<Properties />)}
       {activePage === "storefront" && (<StorefrontStudio />)}
       {activePage === "settings" && (<Settings />)}
-      {activePage === "calendar" && (<Calendar onNavigate={setActivePage} />)}
+      {activePage === "calendar" && (<Calendar onNavigate={handleSetActivePage} />)}
       {activePage === "pettycash" && (<PettyCash />)}
       {activePage === "team" && (<Team />)}
       {activePage === "reports" && (<Reports />)}

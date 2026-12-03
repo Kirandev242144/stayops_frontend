@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { toast } from 'react-toastify';
 import { API_BASE_URL } from '../../../config/api';
 import './Reservations.css';
@@ -37,7 +37,11 @@ import { formatTime12Hr, getHourFromTime } from '../../../utils/timeFormat';
  * Main Reservations Page Component.
  * Manages dashboard reservation workflows, guest CRM, modal triggers, and live data synchronization.
  */
-export default function Reservations({ onNavigate }) {
+export default function Reservations({
+  onNavigate,
+  openNewResToken = 0,
+  onConsumeNewResToken
+}) {
   const { addNotification, refresh: refreshNotifications } = useNotifications();
 
   // 1. Core Data & Real-Time Sync Hook
@@ -77,6 +81,16 @@ export default function Reservations({ onNavigate }) {
   const [showNewResModal, setShowNewResModal] = useState(false);
   const [selectedResDetails, setSelectedResDetails] = useState(null);
   const [cancelTargetRes, setCancelTargetRes] = useState(null);
+
+  useEffect(() => {
+    if (openNewResToken > 0) {
+      setShowGuestsCrmView(false);
+      setShowNewResModal(true);
+      if (onConsumeNewResToken) {
+        onConsumeNewResToken();
+      }
+    }
+  }, [openNewResToken, onConsumeNewResToken]);
 
   // 5. Table Search & Filter State
   const [resSearchTerm, setResSearchTerm] = useState('');

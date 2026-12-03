@@ -8,7 +8,8 @@ import "./DashboardLayout.css";
 const DashboardLayout = ({
   children,
   activePage,
-  setActivePage
+  setActivePage,
+  onQuickNewReservation
 }) => {
   const [collapsed, setCollapsed] = useState(false);
 
@@ -36,6 +37,7 @@ const DashboardLayout = ({
         <MobileBottomNav
           activePage={activePage}
           setActivePage={setActivePage}
+          onQuickNewReservation={onQuickNewReservation}
         />
       </div>
     </NotificationProvider>

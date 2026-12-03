@@ -11,11 +11,12 @@ import {
   FiMonitor,
   FiUsers,
   FiSettings,
-  FiHelpCircle
+  FiHelpCircle,
+  FiPlus
 } from 'react-icons/fi';
 import './MobileBottomNav.css';
 
-export default function MobileBottomNav({ activePage, setActivePage }) {
+export default function MobileBottomNav({ activePage, setActivePage, onQuickNewReservation }) {
   const [isMoreMenuOpen, setIsMoreMenuOpen] = useState(false);
 
   const handleNavClick = (pageId) => {
@@ -23,8 +24,17 @@ export default function MobileBottomNav({ activePage, setActivePage }) {
     setIsMoreMenuOpen(false);
   };
 
+  const handleQuickResClick = () => {
+    setIsMoreMenuOpen(false);
+    if (onQuickNewReservation) {
+      onQuickNewReservation();
+    } else {
+      setActivePage('reservations');
+    }
+  };
+
   const moreMenuItems = [
-    { id: 'reservations', label: 'Reservations', icon: FiBook },
+    { id: 'pettycash', label: 'Petty Cash', icon: FiDollarSign },
     { id: 'properties', label: 'Properties', icon: FiHome },
     { id: 'storefront', label: 'Storefront Studio', icon: FiMonitor },
     { id: 'team', label: 'Team & Staff', icon: FiUsers },
@@ -32,8 +42,26 @@ export default function MobileBottomNav({ activePage, setActivePage }) {
     { id: 'help', label: 'Help & Guides', icon: FiHelpCircle },
   ];
 
+  const isMoreActive = isMoreMenuOpen || moreMenuItems.some((item) => item.id === activePage);
+
   return (
     <>
+      {/* FLOATING "+" QUICK RESERVATION BAR (MOBILE PWA ONLY) */}
+      {!isMoreMenuOpen && onQuickNewReservation && (
+        <button
+          type="button"
+          className="mobile-res-fab"
+          onClick={handleQuickResClick}
+          aria-label="New Reservation"
+          title="New Reservation"
+        >
+          <span className="mobile-res-fab-icon">
+            <FiPlus size={18} strokeWidth={2.5} />
+          </span>
+          <span className="mobile-res-fab-label">Reservation</span>
+        </button>
+      )}
+
       {/* NATIVE BOTTOM NAVIGATION BAR */}
       <nav className="mobile-bottom-nav" aria-label="Mobile Navigation">
         <button
@@ -60,13 +88,13 @@ export default function MobileBottomNav({ activePage, setActivePage }) {
 
         <button
           type="button"
-          className={`mobile-nav-item ${activePage === 'pettycash' ? 'active' : ''}`}
-          onClick={() => handleNavClick('pettycash')}
+          className={`mobile-nav-item ${activePage === 'reservations' ? 'active' : ''}`}
+          onClick={() => handleNavClick('reservations')}
         >
           <div className="mobile-nav-icon-wrap">
-            <FiDollarSign size={20} />
+            <FiBook size={20} />
           </div>
-          <span className="mobile-nav-label">Petty Cash</span>
+          <span className="mobile-nav-label">Reservations</span>
         </button>
 
         <button
@@ -82,7 +110,7 @@ export default function MobileBottomNav({ activePage, setActivePage }) {
 
         <button
           type="button"
-          className={`mobile-nav-item ${isMoreMenuOpen ? 'active' : ''}`}
+          className={`mobile-nav-item ${isMoreActive ? 'active' : ''}`}
           onClick={() => setIsMoreMenuOpen(!isMoreMenuOpen)}
           aria-expanded={isMoreMenuOpen}
         >
